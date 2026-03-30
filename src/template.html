@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+</head>
+
+<body>
+    <div id="sidebar">
+        <div id="up-list">
+            <p>Today</p>
+            <p>Upcoming</p>
+            <p>Anytime</p>
+        </div>
+        <div id="down-list">
+            <p>Projects</p>
+            <div id="projectList"></div>
+            <button id="addProject">Add New Project</button>
+        </div>
+    </div>
+
+    <dialog id="projectDialog">
+        <form id="projectForm">
+            <div>
+                <label for="projectTitle">Title</label>
+                <input type="text" name="projectTitle" id="projectTitle">
+            </div>
+
+            <div>
+                <label for="projectDescription">Description</label>
+                <input type="text" name="projectDescription" id="projectDescription">
+            </div>
+
+            <!-- <div>
+                <label for="dueDate">Due Date</label>
+                <input type="date" name="dueDate" id="dueDate">
+            </div>
+
+            <div>
+                <label for="priority">Priority</label>
+                <select name="priority" id="priority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="familyPr">Choose a project</label>
+                <!-- <select name="familyPr" id="familyPr"></select>             -->
+            <!-- <input type="text" name="familyPr" id="familyPr"> -->
+
+            <!-- </div> -->
+
+            <div>
+                <button type="submit">Add Item</button>
+                <button type="button" id="closeBtn">Close</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+
+</html>
