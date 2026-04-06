@@ -1,5 +1,5 @@
 import "./styles.css";
-import { addNewProject, addNewTodo, projectItemsArray } from "./objectArrays.js";
+import { addNewProject, addNewTodo, projectItemsArray, deleteProject } from "./objectArrays.js";
 import { renderContainer, renderTodos } from "./projectContainer.js";
 
 const projectBtn = document.querySelector("#addProject");
@@ -14,20 +14,18 @@ const todoForm = document.querySelector("#todoForm");
 const todoDescription = document.querySelector("#todoDescription");
 const todoDate = document.querySelector("#dueDate");
 const todoPrio = document.querySelector("#priority");
-// const addTodoBtn = content.querySelector(".addTodoBtn");
 
 
 content.addEventListener("click", (e) => {
     if (e.target.closest("button")) {
         todoDialog.showModal();
-        // todoDialog.dataset.id = content.dataset.id;
     }
 })
 
 todoForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const itemID = content.dataset.id;
-    addTodoToProject(itemID);
+    addNewTodo(itemID, todoDescription.value, todoDate.value, todoPrio.value);
     renderTodos(itemID);
     todoDialog.close();
 })
@@ -38,34 +36,25 @@ projectBtn.addEventListener("click", () => {
 
 prForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    addProjectToArray();
+    addNewProject(prTitleInput.value, prDescriptionInput.value);
     renderNewProject();
     prDialog.close();
 })
 
 projectList.addEventListener("click", (e) => {
     if (e.target.closest("p")) {
-        const itemID = e.target.closest("p").dataset.id;
+        const itemID = e.target.closest("div").dataset.id;
         renderContainer(itemID);
         renderTodos(itemID);
+    }
 
+    if (e.target.closest("button")) {
+        const itemId = e.target.closest("div").dataset.id;
+        deleteProject(itemId);
+        renderNewProject();
     }
 })
 
-
-
-function addTodoToProject(id) {
-    for (const project of projectItemsArray) {
-        if (project.id == id) {
-            (project.items).push(addNewTodo(todoDescription.value, todoDate.value, todoPrio.value));
-        }
-    }
-}
-
-
-function addProjectToArray() {
-    addNewProject(prTitleInput.value, prDescriptionInput.value);
-}
 
 function renderNewProject() {
     while (projectList.hasChildNodes()) {
@@ -73,10 +62,16 @@ function renderNewProject() {
     }
 
     for (const item of projectItemsArray) {
+        const div = document.createElement("div");
         const para = document.createElement("p");
+        const btn = document.createElement("button");
+        btn.textContent = "Delete"
         para.textContent = item.title;
-        para.dataset.id = item.id;
-        projectList.append(para);
+        div.dataset.id = item.id;
+        div.classList = "projectDiv";
+
+        div.append(para, btn);
+        projectList.append(div);
     }
 }
 
