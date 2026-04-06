@@ -15,11 +15,13 @@
             <p>Anytime</p>
         </div>
         <div id="down-list">
-            <p>Projects</p>
+            <h2>Projects</h2>
             <div id="projectList"></div>
             <button id="addProject">Add New Project</button>
         </div>
     </div>
+
+    <div class="content"></div>
 
     <dialog id="projectDialog">
         <form id="projectForm">
@@ -33,7 +35,24 @@
                 <input type="text" name="projectDescription" id="projectDescription">
             </div>
 
-            <!-- <div>
+
+
+            <div>
+                <button type="submit">Add Item</button>
+                <button type="button" class="closeBtn">Close</button>
+            </div>
+        </form>
+    </dialog>
+
+
+    <dialog id="todoDialog">
+        <form id="todoForm">
+            <div>
+                <label for="todoDescription">Description</label>
+                <input type="text" id="todoDescription" name="todoDescription">
+            </div>
+
+            <div>
                 <label for="dueDate">Due Date</label>
                 <input type="date" name="dueDate" id="dueDate">
             </div>
@@ -46,20 +65,13 @@
                     <option value="high">High</option>
                 </select>
             </div>
-
             <div>
-                <label for="familyPr">Choose a project</label>
-                <!-- <select name="familyPr" id="familyPr"></select>             -->
-            <!-- <input type="text" name="familyPr" id="familyPr"> -->
-
-            <!-- </div> -->
-
-            <div>
-                <button type="submit">Add Item</button>
-                <button type="button" id="closeBtn">Close</button>
+                <button type="submit">Add Todo</button>
+                <button class="closeBtn">Close</button>
             </div>
         </form>
     </dialog>
+
 </body>
 
 </html>
