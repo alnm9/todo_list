@@ -1,9 +1,8 @@
 class TodoItem {
-    constructor(description, priority, dueDate, projectName) {
+    constructor(description, dueDate, priority) {
         this.description = description;
         this.dueDate = dueDate;
         this.priority = priority;
-        // this.listFamily = listFamily;
         this.id = crypto.randomUUID();
     }
 
@@ -23,7 +22,7 @@ class ProjectItem {
 const projectItemsArray = [
     // title:
     //description:
-    //array.items []
+    //array.items [] ----- look into `references` for todos so maybe only one of the arrays 'contains' them, the other just references them?
     //id:
 ];
 
@@ -43,9 +42,18 @@ const todoItemsArray = [
 
 function addNewProject(title, description) {
     const newItem = new ProjectItem(title, description);
-    console.log(newItem);
     projectItemsArray.push(newItem);
     console.log(projectItemsArray);
 }
 
-export { addNewProject, projectItemsArray }
+
+
+function addNewTodo(description, dueDate, priority) {
+    const newTodo = new TodoItem(description, dueDate, priority);
+    todoItemsArray.push(newTodo);
+    return newTodo;
+}
+
+function deleteTodo() { }
+
+export { addNewProject, projectItemsArray, addNewTodo, todoItemsArray }
