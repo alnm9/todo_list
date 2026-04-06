@@ -43,17 +43,31 @@ const todoItemsArray = [
 function addNewProject(title, description) {
     const newItem = new ProjectItem(title, description);
     projectItemsArray.push(newItem);
-    console.log(projectItemsArray);
+    console.log("Added new project!", projectItemsArray);
+}
+
+function deleteProject(id) {
+    for (const project of projectItemsArray) {
+        if (project.id == id) {
+            console.log(`Deleting project ${project}...`);
+            let prIndex = projectItemsArray.indexOf(project);
+            projectItemsArray.splice(prIndex, 1);
+            console.log(projectItemsArray);
+        }
+    }
 }
 
 
-
-function addNewTodo(description, dueDate, priority) {
-    const newTodo = new TodoItem(description, dueDate, priority);
-    todoItemsArray.push(newTodo);
-    return newTodo;
+function addNewTodo(id, description, dueDate, priority) {
+    for (const project of projectItemsArray) {
+        if (project.id == id) {
+            const newTodo = new TodoItem(description, dueDate, priority);
+            (project.items).push(newTodo);
+            console.log(`Added new todo to ${project} !`, projectItemsArray);
+        }
+    }
 }
 
 function deleteTodo() { }
 
-export { addNewProject, projectItemsArray, addNewTodo, todoItemsArray }
+export { addNewProject, projectItemsArray, addNewTodo, todoItemsArray, deleteProject }
