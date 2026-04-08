@@ -1,0 +1,197 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    grid-template-columns: 1fr 5fr;
+    height: 100vh;
+}
+
+#sidebar {
+    background-color: aquamarine;
+    display: flex;
+    flex-direction: column;
+    gap: 55px;
+}
+
+#content {
+    background-color: brown;
+}
+
+/* forms */
+
+dialog {
+    margin: auto;
+    border: 2px rgb(173, 148, 180) solid;
+    border-radius: 2rem;
+
+    opacity: 0;
+    background-color: transparent;
+    transition:
+        opacity 0.4 ease-out,
+        overlay 0.4 ease-out allow-discrete,
+        display 0.4 ease-out allow-discrete;
+}
+
+dialog:open {
+    opacity: 1;
+}
+
+@starting-style {
+    dialog:open {
+        opacity: 0;
+    }
+}
+
+dialog::backdrop {
+    background-color: transparent;
+    transition:
+        overlay 0.4s ease-out allow-discrete,
+        display 0.4s ease-out allow-discrete,
+        background-color 0.4s;
+}
+
+dialog:open::backdrop {
+    background-color: rgba(0, 0, 0, 0.603);
+
+}
+
+@starting-style {
+    dialog:open::backdrop {
+        background-color: transparent;
+    }
+}
+
+
+form {
+    /* width: 300px;*/
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-evenly;
+    gap: 40px;
+    padding: 35px 35px;
+    background-color: rgba(171, 181, 233, 0.89);
+}
+
+form div {
+    width: 100%;
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+form h2 {
+    align-self: center;
+    /* margin-bottom: 25px; */
+}
+
+form div:last-child {
+    justify-content: space-evenly;
+}
+
+form div label {
+    font-size: 19px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+form div input {
+    /* height: 25px; */
+    max-width: 170px;
+    font-size: 16px;
+    padding: 3px 5px;
+    border: 1px solid rgb(74, 58, 114);
+}
+
+form div input:focus {
+    outline: 1px solid rgb(170, 88, 202);
+}
+
+form div button {
+    padding: 5px 12px;
+    border: none;
+    border-radius: 10px;
+    background-color: rgb(255 219 175 / 80%);
+    font-size: 15px;
+}
+
+form button:hover {
+    background-color: rgb(255, 219, 175);
+    cursor: pointer;
+}
+
+select,
+::picker(select) {
+    appearance: base-select;
+}
+
+form select {
+    width: 125px;
+    height: 30px;
+    padding: 4px 10px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    background-color: white;
+}
+
+form select:hover {
+    background-color: rgb(247, 230, 215);
+    cursor: pointer;
+}
+
+::picker(select) {
+    border: none;
+    opacity: 0;
+    transition: all 0.4s allow-discrete;
+    top: anchor(100%);
+}
+
+::picker(select):popover-open {
+    opacity: 1;
+}
+
+form option {
+    padding: 4px 8px;
+    display: flex;
+    gap: 13px;
+    border: 1px solid rgba(0, 0, 0, 0.404);
+    border-bottom: none;
+}
+
+form option:last-child {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.404);
+}
+
+form option:hover,
+form option:focus {
+    background-color: peachpuff;
+}
+
+/* project list */
+
+#down-list>div>p {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+#down-list>div>div {
+    margin-left: 25px;
+}
+
+#down-list>div {
+    margin-bottom: 15px;
+    margin-left: 25px;
+}
+
+.projectDiv {
+    display: flex;
+    justify-content: space-between;
+}
