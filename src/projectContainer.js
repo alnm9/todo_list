@@ -1,6 +1,28 @@
 import { projectItemsArray } from "./objectArrays.js";
 
 const content = document.querySelector(".content");
+const projectList = document.querySelector("#projectList");
+
+
+function renderNewProject() {
+    while (projectList.hasChildNodes()) {
+        projectList.removeChild(projectList.firstChild);
+    }
+
+    for (const item of projectItemsArray) {
+        const div = document.createElement("div");
+        const para = document.createElement("p");
+        const btn = document.createElement("button");
+        btn.textContent = "Delete"
+        para.textContent = item.title;
+        div.dataset.id = item.id;
+        div.classList = "projectDiv";
+
+        div.append(para, btn);
+        projectList.append(div);
+    }
+}
+
 
 function renderContainer(id) {
     while (content.hasChildNodes()) {
@@ -9,7 +31,6 @@ function renderContainer(id) {
     for (const item of projectItemsArray) {
         if (item.id == id) {
             content.dataset.id = id;
-            const prContainer = document.createElement("div");
             const prTitle = document.createElement("h1");
             const prDescription = document.createElement("h2");
             const todosDiv = document.createElement("div");
@@ -22,8 +43,7 @@ function renderContainer(id) {
             prDescription.textContent = item.description;
 
 
-            prContainer.append(prTitle, prDescription, addBtn, todosDiv);
-            content.append(prContainer);
+            content.append(prTitle, prDescription, addBtn, todosDiv);
         }
     }
 }
@@ -34,12 +54,22 @@ function renderTodos(id) {
     while (todosDiv.hasChildNodes()) {
         todosDiv.removeChild(todosDiv.firstChild);
     }
+
+
     for (const project of projectItemsArray) {
         if (project.id == id) {
             for (const todo of project.items) {
+                const todoContainer = document.createElement("div");
                 const todoDesc = document.createElement("p");
+                const deleteBtn = document.createElement("button");
+
+                todoContainer.dataset.id = todo.id;
+                todoContainer.classList = "todoContainer";
                 todoDesc.textContent = todo.description;
-                todosDiv.append(todoDesc);
+                deleteBtn.textContent = "Delete Todo";
+
+                todoContainer.append(todoDesc, deleteBtn);
+                todosDiv.append(todoContainer);
             }
         }
     }
@@ -47,4 +77,4 @@ function renderTodos(id) {
 
 
 
-export { renderContainer, renderTodos }
+export { renderNewProject, renderContainer, renderTodos }
