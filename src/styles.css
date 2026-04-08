@@ -5,21 +5,132 @@
 }
 
 body {
-    display: grid;
-    grid-template-columns: 1fr 5fr;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     height: 100vh;
+    background-color: rgb(210, 188, 219);
+}
+
+#bodyContainer {
+    width: 60%;
+    height: 70%;
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+    outline: 5px solid rgba(102, 0, 128, 0.644);
 }
 
 #sidebar {
     background-color: aquamarine;
     display: flex;
     flex-direction: column;
-    gap: 55px;
+    gap: 80px;
+    padding: 2rem;
 }
 
-#content {
-    background-color: brown;
+#up-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    font-size: 21px;
+    font-weight: bold;
 }
+
+
+
+#down-list h2 {
+    font-size: 25px;
+    /* text-decoration: 2px rgba(0, 0, 0, 0.719) underline;
+    text-underline-offset: 10px; */
+}
+
+#down-list div p {
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+
+#addProjectDiv {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    border-bottom: 2px rgba(0, 0, 0, 0.719) solid;
+}
+
+#projectList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 20px;
+}
+
+.projectDiv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.projectDiv p::before {
+    content: "#";
+    font-size: 20px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+
+/* Content */
+
+.addTodoBtn {
+    position: absolute;
+    left: 90%;
+    bottom: 90%;
+}
+
+.content {
+    position: relative;
+    background-color: rgb(145, 165, 231);
+    padding: 2rem 5rem;
+}
+
+.content h1 {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.content h2 {
+    margin-bottom: 50px;
+    font-weight: lighter;
+}
+
+.todosDiv {
+    width: 80%;
+    margin: 5rem auto;
+}
+
+.todosDiv div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.todosDiv div:last-child {
+    margin-bottom: none;
+}
+
+.todosDiv p {
+    font-size: 21px;
+}
+
+.todosDiv p::before {
+    content: "○";
+    font-size: 18px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
 
 /* forms */
 
@@ -172,26 +283,4 @@ form option:last-child {
 form option:hover,
 form option:focus {
     background-color: peachpuff;
-}
-
-/* project list */
-
-#down-list>div>p {
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 5px;
-}
-
-#down-list>div>div {
-    margin-left: 25px;
-}
-
-#down-list>div {
-    margin-bottom: 15px;
-    margin-left: 25px;
-}
-
-.projectDiv {
-    display: flex;
-    justify-content: space-between;
 }
