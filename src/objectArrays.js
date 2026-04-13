@@ -1,3 +1,5 @@
+import { format, isToday } from "date-fns";
+
 class TodoItem {
     constructor(description, dueDate, priority) {
         this.description = description;
@@ -25,17 +27,12 @@ const projectItemsArray = [
 
 
 
-const todoItemsArray = [
-
-];
-
-
-
-
 function addNewProject(title, description) {
     const newItem = new ProjectItem(title, description);
-    projectItemsArray.push(newItem);
-    console.log("Added new project!", projectItemsArray);
+    if (title !== "" && description !== "") {
+        projectItemsArray.push(newItem);
+        console.log("Added new project!", projectItemsArray);
+    }
 }
 
 function deleteProject(id) {
@@ -49,12 +46,15 @@ function deleteProject(id) {
 
 
 function addNewTodo(id, description, dueDate, priority) {
+    dueDate = format(new Date(dueDate), "d MMM yyyy");
 
     const project = projectItemsArray.find(item => item.id == id);
     const newTodo = new TodoItem(description, dueDate, priority);
-    (project.items).push(newTodo);
-    console.log(`Added new todo to ${project.title} project!`, project.items);
 
+    if (description !== "") {
+        (project.items).push(newTodo);
+        console.log(`Added new todo to ${project.title} project!`, project.items);
+    }
 }
 
 
@@ -68,4 +68,31 @@ function deleteTodo(projectId, todoId) {
 
 }
 
-export { addNewProject, projectItemsArray, addNewTodo, todoItemsArray, deleteProject, deleteTodo }
+function allTodayTodos() {
+    const today = [];
+    for (const project of projectItemsArray) {
+        for (const todo of project.items) {
+            if (isToday(new Date(todo.dueDate))) {
+                today.push(todo);
+            }
+        }
+    }
+    return today;
+}
+
+function getTodoFamily(id) {
+
+    let projectFamily = "";
+
+    for (const project of projectItemsArray) {
+        for (const todo of project.items) {
+            if (todo.id == id) {
+                projectFamily = project.title;
+            }
+
+        }
+    }
+    return projectFamily;
+}
+
+export { addNewProject, projectItemsArray, addNewTodo, deleteProject, deleteTodo, allTodayTodos, getTodoFamily }
