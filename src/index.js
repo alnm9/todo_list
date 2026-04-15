@@ -1,7 +1,8 @@
 import "./styles.css";
-import { addNewProject, addNewTodo, projectItemsArray, deleteProject, deleteTodo } from "./objectArrays.js";
+import { addNewProject, addNewTodo, projectItemsArray, changeTodoStatus, deleteProject, deleteTodo } from "./objectArrays.js";
 import { renderNewProject, renderContainer, renderTodos } from "./projectContainer.js";
 import { renderTodayContainer } from "./todayContainer.js";
+import { renderCompletedTodos } from "./completedContainer.js";
 
 
 // import { format } from "date-fns";
@@ -12,35 +13,45 @@ const projectBtn = document.querySelector("#addProjectBtn");
 const projectList = document.querySelector("#projectList");
 const prForm = document.querySelector("#projectForm");
 const prDialog = document.querySelector("#projectDialog");
-const prTitleInput = document.querySelector("#projectTitle");
-const prDescriptionInput = document.querySelector("#projectDescription");
 const content = document.querySelector(".content");
 const todoDialog = document.querySelector("#todoDialog");
 const todoForm = document.querySelector("#todoForm");
-const todoDescription = document.querySelector("#todoDescription");
-const todoDate = document.querySelector("#dueDate");
-const todoPrio = document.querySelector("#priority");
 const closeBtns = document.querySelectorAll(".closeBtn");
 const todayText = document.querySelector("#todayText");
+const completedText = document.querySelector("#completedText");
 
 
 content.addEventListener("click", (e) => {
+    const projectId = content.dataset.id;
+
     if (e.target.closest(".addTodoBtn")) {
         todoDialog.showModal();
     };
+
     if (e.target.closest(".todoContainer > button")) {
-        const projectId = content.dataset.id;
         const todoId = e.target.closest(".todoContainer").dataset.id;
         deleteTodo(projectId, todoId);
         renderTodos(projectId);
     }
 
+    if (e.target.closest(".todoContainer > .statusBox")) {
+        const statusBox = e.target.closest(".statusBox");
+        if (statusBox.checked) {
+            const todoId = e.target.closest(".todoContainer").dataset.id;
+            changeTodoStatus(projectId, todoId);
+            renderTodos(projectId);
+        }
+    }
 })
 
 todoForm.addEventListener("submit", (e) => {
     e.preventDefault();
+    const description = document.querySelector("#todoDescription").value;
+    const dueDate = document.querySelector("#dueDate").value;
+    const priority = document.querySelector("#priority").value;
     const itemID = content.dataset.id;
-    addNewTodo(itemID, todoDescription.value, todoDate.value, todoPrio.value);
+
+    addNewTodo(itemID, description, dueDate, priority);
     renderTodos(itemID);
     todoDialog.close();
 })
@@ -50,8 +61,11 @@ projectBtn.addEventListener("click", () => {
 })
 
 prForm.addEventListener("submit", (e) => {
+    const title = document.querySelector("#projectTitle").value;
+    const description = document.querySelector("#projectDescription").value;
+
     e.preventDefault();
-    addNewProject(prTitleInput.value, prDescriptionInput.value);
+    addNewProject(title, description);
     renderNewProject();
     prDialog.close();
 })
@@ -89,6 +103,9 @@ todayText.addEventListener("click", () => {
     renderTodayContainer();
 })
 
+completedText.addEventListener("click", () => {
+    renderCompletedTodos();
+})
 
 
 
