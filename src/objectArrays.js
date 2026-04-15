@@ -5,9 +5,9 @@ class TodoItem {
         this.description = description;
         this.dueDate = dueDate;
         this.priority = priority;
+        this.completed = "no";
         this.id = crypto.randomUUID();
     }
-
 }
 
 class ProjectItem {
@@ -57,7 +57,11 @@ function addNewTodo(id, description, dueDate, priority) {
     }
 }
 
-
+function changeTodoStatus(projectId, todoId) {
+    const project = projectItemsArray.find(item => item.id == projectId);
+    const todo = (project.items).find(item => item.id == todoId);
+    todo.completed = "yes";
+}
 
 function deleteTodo(projectId, todoId) {
 
@@ -72,7 +76,7 @@ function allTodayTodos() {
     const today = [];
     for (const project of projectItemsArray) {
         for (const todo of project.items) {
-            if (isToday(new Date(todo.dueDate))) {
+            if (isToday(new Date(todo.dueDate)) && todo.completed == "no") {
                 today.push(todo);
             }
         }
@@ -95,4 +99,4 @@ function getTodoFamily(id) {
     return projectFamily;
 }
 
-export { addNewProject, projectItemsArray, addNewTodo, deleteProject, deleteTodo, allTodayTodos, getTodoFamily }
+export { addNewProject, projectItemsArray, addNewTodo, deleteProject, deleteTodo, changeTodoStatus, allTodayTodos, getTodoFamily }
