@@ -3,22 +3,23 @@ import { addNewProject, addNewTodo, projectItemsArray, changeTodoStatus, deleteP
 import { renderNewProject, renderContainer, renderTodos } from "./projectContainer.js";
 import { renderTodayContainer } from "./todayContainer.js";
 import { renderCompletedTodos } from "./completedContainer.js";
+import { renderUpcomingContainer } from "./upcomingContainer.js";
 
 
-// import { format } from "date-fns";
-
-
+const content = document.querySelector(".content");
 
 const projectBtn = document.querySelector("#addProjectBtn");
 const projectList = document.querySelector("#projectList");
-const prForm = document.querySelector("#projectForm");
-const prDialog = document.querySelector("#projectDialog");
-const content = document.querySelector(".content");
+const projectForm = document.querySelector("#projectForm");
+const projectDialog = document.querySelector("#projectDialog");
 const todoDialog = document.querySelector("#todoDialog");
 const todoForm = document.querySelector("#todoForm");
 const closeBtns = document.querySelectorAll(".closeBtn");
+
 const todayText = document.querySelector("#todayText");
+const upcomingText = document.querySelector("#upcomingText");
 const completedText = document.querySelector("#completedText");
+
 
 
 content.addEventListener("click", (e) => {
@@ -26,6 +27,7 @@ content.addEventListener("click", (e) => {
 
     if (e.target.closest(".addTodoBtn")) {
         todoDialog.showModal();
+        console.log(priority.value);
     };
 
     if (e.target.closest(".todoContainer > button")) {
@@ -42,41 +44,45 @@ content.addEventListener("click", (e) => {
             renderTodos(projectId);
         }
     }
-})
+});
 
 todoForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const description = document.querySelector("#todoDescription").value;
     const dueDate = document.querySelector("#dueDate").value;
     const priority = document.querySelector("#priority").value;
+
     const itemID = content.dataset.id;
 
     addNewTodo(itemID, description, dueDate, priority);
     renderTodos(itemID);
     todoDialog.close();
-})
+});
+
 
 projectBtn.addEventListener("click", () => {
-    prDialog.showModal();
+    projectDialog.showModal();
 })
 
-prForm.addEventListener("submit", (e) => {
+projectForm.addEventListener("submit", (e) => {
     const title = document.querySelector("#projectTitle").value;
     const description = document.querySelector("#projectDescription").value;
 
     e.preventDefault();
     addNewProject(title, description);
     renderNewProject();
-    prDialog.close();
-})
+    projectDialog.close();
+});
 
 
-closeBtns.forEach((btn => {
+
+
+closeBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
         todoDialog.close();
-        prDialog.close();
+        projectDialog.close();
     })
-}))
+});
 
 projectList.addEventListener("click", (e) => {
     if (e.target.closest("p")) {
@@ -97,15 +103,21 @@ projectList.addEventListener("click", (e) => {
             }
         }
     }
-})
+});
 
 todayText.addEventListener("click", () => {
     renderTodayContainer();
 })
 
+upcomingText.addEventListener("click", () => {
+    renderUpcomingContainer();
+})
+
 completedText.addEventListener("click", () => {
     renderCompletedTodos();
 })
+
+
 
 
 
