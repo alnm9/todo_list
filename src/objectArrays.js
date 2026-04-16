@@ -1,4 +1,4 @@
-import { format, isToday } from "date-fns";
+import { format, isToday, isFuture } from "date-fns";
 
 class TodoItem {
     constructor(description, dueDate, priority) {
@@ -35,6 +35,7 @@ function addNewProject(title, description) {
     }
 }
 
+
 function deleteProject(id) {
 
     console.log(`Deleting project...`);
@@ -57,11 +58,13 @@ function addNewTodo(id, description, dueDate, priority) {
     }
 }
 
+
 function changeTodoStatus(projectId, todoId) {
     const project = projectItemsArray.find(item => item.id == projectId);
     const todo = (project.items).find(item => item.id == todoId);
     todo.completed = "yes";
 }
+
 
 function deleteTodo(projectId, todoId) {
 
@@ -72,17 +75,36 @@ function deleteTodo(projectId, todoId) {
 
 }
 
-function allTodayTodos() {
+
+function allTodayTodos() { // change name
     const today = [];
     for (const project of projectItemsArray) {
         for (const todo of project.items) {
-            if (isToday(new Date(todo.dueDate)) && todo.completed == "no") {
+
+            let todoDate = new Date(todo.dueDate);
+            if (isToday(todoDate) && todo.completed == "no") {
                 today.push(todo);
             }
+
         }
     }
     return today;
 }
+
+
+function showUpcomingTodos() {
+    const upcoming = [];
+    for (const project of projectItemsArray) {
+        for (const todo of project.items) {
+            let todoDate = new Date(todo.dueDate);
+            if (isFuture(todoDate) && todo.completed == "no") {
+                upcoming.push(todo);
+            }
+        }
+    }
+    return upcoming;
+}
+
 
 function getTodoFamily(id) {
 
@@ -99,4 +121,4 @@ function getTodoFamily(id) {
     return projectFamily;
 }
 
-export { addNewProject, projectItemsArray, addNewTodo, deleteProject, deleteTodo, changeTodoStatus, allTodayTodos, getTodoFamily }
+export { addNewProject, projectItemsArray, addNewTodo, deleteProject, deleteTodo, changeTodoStatus, allTodayTodos, showUpcomingTodos, getTodoFamily }
