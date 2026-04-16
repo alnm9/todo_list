@@ -11,9 +11,9 @@
     <div id="bodyContainer">
         <div id="sidebar">
             <div id="up-list">
-                <p>Today</p>
-                <p>Upcoming</p>
-                <p>Anytime</p>
+                <p id="todayText">Today</p>
+                <p id="upcomingText">Upcoming</p>
+                <p id="completedText">Completed</p>
             </div>
             <div id="down-list">
                 <div id="addProjectDiv">
@@ -57,11 +57,6 @@
                 </div>
 
                 <div>
-                    <label for="dueDate">Due Date</label>
-                    <input type="date" name="dueDate" id="dueDate" required>
-                </div>
-
-                <div>
                     <label for="priority">Priority</label>
                     <select name="priority" id="priority">
                         <option value="low">Low</option>
@@ -69,6 +64,13 @@
                         <option value="high">High</option>
                     </select>
                 </div>
+
+                <div id="todoCalendar">
+                    <label for="dueDate">Due Date</label>
+                    <input type="date" name="dueDate" id="dueDate" required>
+                </div>
+
+
                 <div>
                     <button type="submit">Add Todo</button>
                     <button type="button" class="closeBtn">Close</button>
