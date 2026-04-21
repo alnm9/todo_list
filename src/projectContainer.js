@@ -69,8 +69,13 @@ function renderTodos(id) {
                     checkBox.type = "checkbox";
                     checkBox.classList = "statusBox";
 
+                    const changeBtn = document.createElement("button");
+                    changeBtn.textContent = "Change Info";
+                    changeBtn.classList = "changeBtn";
+
                     const deleteBtn = document.createElement("button");
                     deleteBtn.textContent = "Delete Todo";
+                    deleteBtn.classList = "deleteBtn";
 
                     const todoInfoDiv = document.createElement("div");
                     todoInfoDiv.classList = "todoInfoDiv" + " " + todo.priority;
@@ -85,6 +90,7 @@ function renderTodos(id) {
 
                     const dueDate = document.createElement("p");
                     dueDate.textContent = todo.dueDate;
+                    dueDate.classList = "dateInfo"
 
                     const prioText = document.createElement("p");
                     prioText.textContent = todo.priority;
@@ -94,7 +100,7 @@ function renderTodos(id) {
 
                     info2.append(dueDate, prioText);
                     todoInfoDiv.append(info1, info2);
-                    todoContainer.append(checkBox, todoInfoDiv, deleteBtn);
+                    todoContainer.append(checkBox, todoInfoDiv, changeBtn, deleteBtn);
                     todosDiv.append(todoContainer);
                 }
 
