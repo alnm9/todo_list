@@ -106,6 +106,28 @@ function showUpcomingTodos() {
 }
 
 
+function getTodoInfo(id) {
+    let projectFamily = "";
+    let description;
+    let dueDate;
+    let priority;
+
+
+    for (const project of projectItemsArray) {
+        for (const todo of project.items) {
+            if (todo.id == id) {
+                projectFamily = project.title;
+                description = todo.description;
+                dueDate = todo.dueDate;
+                priority = todo.priority;
+            }
+
+        }
+    }
+
+    return { projectFamily, description, dueDate, priority };
+}
+
 function getTodoFamily(id) {
 
     let projectFamily = "";
@@ -121,4 +143,19 @@ function getTodoFamily(id) {
     return projectFamily;
 }
 
-export { addNewProject, projectItemsArray, addNewTodo, deleteProject, deleteTodo, changeTodoStatus, allTodayTodos, showUpcomingTodos, getTodoFamily }
+function changeTodoInfo(projectId, todoId, description, dueDate, priority) {
+    dueDate = format(new Date(dueDate), "d MMM yyyy");
+
+    const project = projectItemsArray.find(item => item.id == projectId);
+    const todoIndex = (project.items).findIndex(todo => todo.id == todoId);
+    (project.items)[todoIndex].description = description;
+    (project.items)[todoIndex].dueDate = dueDate;
+    (project.items)[todoIndex].priority = priority;
+}
+
+
+export {
+    addNewProject, projectItemsArray, addNewTodo, deleteProject,
+    deleteTodo, changeTodoStatus, allTodayTodos, showUpcomingTodos,
+    getTodoFamily, changeTodoInfo, getTodoInfo
+}
