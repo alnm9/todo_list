@@ -1,4 +1,5 @@
 import { format, isToday, isFuture } from "date-fns";
+import { populateStorage, updateArray } from "./localStorageFunc.js";
 
 class TodoItem {
     constructor(description, dueDate, priority) {
@@ -21,9 +22,7 @@ class ProjectItem {
 
 
 
-const projectItemsArray = [
-
-];
+const projectItemsArray = updateArray();
 
 
 
@@ -32,6 +31,7 @@ function addNewProject(title, description) {
     if (title !== "" && description !== "") {
         projectItemsArray.push(newItem);
         console.log("Added new project!", projectItemsArray);
+        populateStorage();
     }
 }
 
@@ -41,7 +41,7 @@ function deleteProject(id) {
     console.log(`Deleting project...`);
     let projectIndex = projectItemsArray.findIndex(project => project.id == id);
     projectItemsArray.splice(projectIndex, 1);
-    console.log(projectItemsArray);
+    populateStorage();
 
 }
 
@@ -55,6 +55,8 @@ function addNewTodo(id, description, dueDate, priority) {
     if (description !== "") {
         (project.items).push(newTodo);
         console.log(`Added new todo to ${project.title} project!`, project.items);
+        populateStorage();
+
     }
 }
 
@@ -62,7 +64,13 @@ function addNewTodo(id, description, dueDate, priority) {
 function changeTodoStatus(projectId, todoId) {
     const project = projectItemsArray.find(item => item.id == projectId);
     const todo = (project.items).find(item => item.id == todoId);
-    todo.completed = "yes";
+    if (todo.completed == "no") {
+        todo.completed = "yes";
+    } else {
+        todo.completed = "no";
+    }
+    populateStorage();
+
 }
 
 
@@ -72,11 +80,13 @@ function deleteTodo(projectId, todoId) {
     const project = projectItemsArray.find(item => item.id == projectId);
     let todoIndex = (project.items).findIndex(todo => todo.id == todoId);
     (project.items).splice(todoIndex, 1);
+    populateStorage();
+
 
 }
 
 
-function allTodayTodos() { // change name
+function showTodayTodos() {
     const today = [];
     for (const project of projectItemsArray) {
         for (const todo of project.items) {
@@ -103,6 +113,19 @@ function showUpcomingTodos() {
         }
     }
     return upcoming;
+}
+
+function showOverdueDates() {
+    const overdue = [];
+    for (const project of projectItemsArray) {
+        for (const todo of project.items) {
+            let todoDate = new Date(todo.dueDate);
+            if (!isFuture(todoDate) && !isToday(todoDate) && todo.completed == "no") {
+                overdue.push(todo);
+            }
+        }
+    }
+    return overdue;
 }
 
 
@@ -151,11 +174,13 @@ function changeTodoInfo(projectId, todoId, description, dueDate, priority) {
     (project.items)[todoIndex].description = description;
     (project.items)[todoIndex].dueDate = dueDate;
     (project.items)[todoIndex].priority = priority;
+    populateStorage();
+
 }
 
 
 export {
     addNewProject, projectItemsArray, addNewTodo, deleteProject,
-    deleteTodo, changeTodoStatus, allTodayTodos, showUpcomingTodos,
-    getTodoFamily, changeTodoInfo, getTodoInfo
+    deleteTodo, changeTodoStatus, showTodayTodos, showUpcomingTodos,
+    getTodoFamily, changeTodoInfo, getTodoInfo, showOverdueDates
 }
