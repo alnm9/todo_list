@@ -1,4 +1,4 @@
-import { projectItemsArray, allTodayTodos, getTodoFamily } from "./objectArrays.js";
+import { projectItemsArray, showTodayTodos, getTodoFamily } from "./objectArrays.js";
 
 const content = document.querySelector(".content");
 
@@ -8,7 +8,7 @@ function renderTodayContainer() {
         content.removeChild(content.firstChild);
     }
 
-    const todayArray = allTodayTodos();
+    const todayArray = showTodayTodos();
 
     const h1 = document.createElement("h1");
     h1.textContent = "All todos for Today";
