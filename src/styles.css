@@ -16,36 +16,38 @@ body {
     width: 60%;
     height: 70%;
     display: grid;
-    grid-template-columns: 1fr 4fr;
+    grid-template-columns: minmax(250px, 1fr) minmax(450px, 4fr);
     outline: 5px solid rgba(102, 0, 128, 0.644);
+    overflow: hidden;
+
 }
 
 #sidebar {
     background-color: aquamarine;
     display: flex;
     flex-direction: column;
-    gap: 80px;
-    padding: 2rem;
+    gap: 4.5rem;
+    padding: 2em;
 }
 
 #up-list {
     display: flex;
     flex-direction: column;
-    gap: 25px;
-    font-size: 21px;
+    gap: 1.5rem;
+    font-size: 1.3rem;
     font-weight: bold;
 }
 
 
 
 #down-list h2 {
-    font-size: 25px;
+    font-size: 1.5rem;
     /* text-decoration: 2px rgba(0, 0, 0, 0.719) underline;
     text-underline-offset: 10px; */
 }
 
 #down-list div p {
-    font-size: 21px;
+    font-size: 1.2rem;
     font-weight: bold;
     margin-bottom: 5px;
 }
@@ -54,7 +56,7 @@ body {
 #addProjectDiv {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 30px;
+    margin-bottom: 1.8rem;
     border-bottom: 2px rgba(0, 0, 0, 0.719) solid;
 }
 
@@ -62,7 +64,11 @@ body {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding-left: 20px;
+}
+
+#projectList,
+#up-list {
+    padding-left: 1.2rem;
 }
 
 .projectDiv {
@@ -92,25 +98,34 @@ body {
 .content {
     position: relative;
     background-color: rgb(145, 165, 231);
-    padding: 2rem 5rem;
+    padding: 2rem 4rem;
+    height: 100%;
 }
 
 .content h1 {
+    font-size: 1.8rem;
     text-align: center;
-    margin-bottom: 60px;
+    margin-bottom: 4rem;
 }
 
 .content h2 {
-    margin-bottom: 50px;
+    font-size: 1.3rem;
+    /* margin-left: 1.2rem; */
     font-weight: lighter;
+    width: 70%;
+    margin: auto;
 }
+
+/* todos */
 
 .todosDiv {
     width: 80%;
-    margin: 5rem auto;
+    height: 65%;
+    margin: 3rem auto;
+    overflow: auto;
 }
 
-.todosDiv div {
+.todosDiv>div {
     display: flex;
     justify-content: space-between;
     margin-bottom: 25px;
@@ -120,17 +135,64 @@ body {
     margin-bottom: none;
 }
 
-.todosDiv p {
-    font-size: 21px;
+.todoContainer {
+    display: flex;
+    align-items: center;
+
 }
 
-.todosDiv p::before {
-    content: "○";
-    font-size: 18px;
-    font-weight: bold;
-    margin-right: 10px;
+.todoInfoDiv {
+    display: flex;
+    flex-direction: column;
+    width: 75%;
+    border: 0.5rem solid;
+    border-radius: 2rem;
+    padding: 1.2rem;
 }
 
+.high {
+    border-color: rgba(252, 77, 77, 0.562);
+}
+
+.medium {
+    border-color: rgba(243, 217, 73, 0.562);
+}
+
+.low {
+    border-color: rgba(84, 144, 255, 0.562);
+}
+
+
+.todoInfo1 {
+    font-size: 1.2rem;
+}
+
+.todoInfo2 {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 5rem;
+    justify-content: end;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+    border-top: 0.15rem rgba(0, 0, 0, 0.315) solid;
+
+}
+
+/* today container */
+
+.todayTodos {
+    width: 80%;
+    height: 65%;
+    margin: 5rem auto;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.todayTodos>div {
+    margin-bottom: 2rem;
+}
 
 /* forms */
 
@@ -283,4 +345,73 @@ form option:last-child {
 form option:hover,
 form option:focus {
     background-color: peachpuff;
+}
+
+/* buttons styling */
+
+#addProjectBtn,
+.projectDiv>button,
+.addTodoBtn,
+.changeBtn,
+.deleteBtn {
+    border: none;
+    background-color: transparent;
+}
+
+#addProjectBtn {
+    width: 35px;
+    height: 35px;
+    background-image: url("./assets/icons/add1.svg");
+    opacity: 0.7;
+}
+
+
+.projectDiv>button {
+    background-image: url('./assets/icons/delete2.svg');
+    width: 26px;
+    height: 26px;
+    opacity: 0;
+}
+
+.projectDiv:hover button {
+    transition: opacity 0.5s;
+    opacity: 0.70;
+}
+
+
+.addTodoBtn {
+    width: 55px;
+    height: 55px;
+    opacity: 0.7;
+    background-image: url('./assets/icons/add2.svg');
+}
+
+.changeBtn,
+.deleteBtn {
+    width: 30px;
+    height: 30px;
+    opacity: 0;
+}
+
+.changeBtn {
+    background-image: url("./assets/icons/edit.svg");
+
+}
+
+.deleteBtn {
+    background-image: url("./assets/icons/delete.svg");
+}
+
+.todoContainer:hover button {
+    transition: opacity 0.5s;
+    opacity: 0.6;
+}
+
+#addProjectBtn:hover,
+.projectDiv button:hover,
+.addTodoBtn:hover,
+.todoContainer button:hover {
+    transition: opacity 0.5s;
+    opacity: 1;
+    cursor: pointer;
 }
