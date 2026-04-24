@@ -4,7 +4,7 @@ const content = document.querySelector(".content");
 const projectList = document.querySelector("#projectList");
 
 
-function renderNewProject() {
+function renderProjects() {
     while (projectList.hasChildNodes()) {
         projectList.removeChild(projectList.firstChild);
     }
@@ -59,50 +59,57 @@ function renderTodos(id) {
     for (const project of projectItemsArray) {
         if (project.id == id) {
             for (const todo of project.items) {
-                if (todo.completed == "no") {
 
-                    const todoContainer = document.createElement("div");
-                    todoContainer.dataset.id = todo.id;
+                const todoContainer = document.createElement("div");
+                todoContainer.dataset.id = todo.id;
+
+                const checkBox = document.createElement("input");
+                checkBox.type = "checkbox";
+                checkBox.classList = "statusBox";
+
+                if (todo.completed == "yes") {
+                    checkBox.checked = true;
+                    todoContainer.classList = "todoContainer" + " " + "completed";
+
+                } else {
+                    checkBox.checked = false;
                     todoContainer.classList = "todoContainer";
-
-                    const checkBox = document.createElement("input");
-                    checkBox.type = "checkbox";
-                    checkBox.classList = "statusBox";
-
-                    const changeBtn = document.createElement("button");
-                    changeBtn.textContent = "Change Info";
-                    changeBtn.classList = "changeBtn";
-
-                    const deleteBtn = document.createElement("button");
-                    deleteBtn.textContent = "Delete Todo";
-                    deleteBtn.classList = "deleteBtn";
-
-                    const todoInfoDiv = document.createElement("div");
-                    todoInfoDiv.classList = "todoInfoDiv" + " " + todo.priority;
-
-                    const info1 = document.createElement("p");
-                    info1.classList = "todoInfo1";
-                    info1.textContent = todo.description;
-
-                    const info2 = document.createElement("div");
-                    info2.classList = "todoInfo2";
-
-
-                    const dueDate = document.createElement("p");
-                    dueDate.textContent = todo.dueDate;
-                    dueDate.classList = "dateInfo"
-
-                    const prioText = document.createElement("p");
-                    prioText.textContent = todo.priority;
-                    prioText.classList = prioText.textContent;
-
-
-
-                    info2.append(dueDate, prioText);
-                    todoInfoDiv.append(info1, info2);
-                    todoContainer.append(checkBox, todoInfoDiv, changeBtn, deleteBtn);
-                    todosDiv.append(todoContainer);
                 }
+
+
+                const changeBtn = document.createElement("button");
+                changeBtn.textContent = "Change Info";
+                changeBtn.classList = "changeBtn";
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete Todo";
+                deleteBtn.classList = "deleteBtn";
+
+                const todoInfoDiv = document.createElement("div");
+                todoInfoDiv.classList = "todoInfoDiv" + " " + todo.priority;
+
+                const info1 = document.createElement("p");
+                info1.classList = "todoInfo1";
+                info1.textContent = todo.description;
+
+                const info2 = document.createElement("div");
+                info2.classList = "todoInfo2";
+
+
+                const dueDate = document.createElement("p");
+                dueDate.textContent = todo.dueDate;
+                dueDate.classList = "dateInfo"
+
+                const prioText = document.createElement("p");
+                prioText.textContent = todo.priority;
+                prioText.classList = prioText.textContent;
+
+
+
+                info2.append(dueDate, prioText);
+                todoInfoDiv.append(info1, info2);
+                todoContainer.append(checkBox, todoInfoDiv, changeBtn, deleteBtn);
+                todosDiv.append(todoContainer);
 
             }
         }
@@ -111,4 +118,4 @@ function renderTodos(id) {
 
 
 
-export { renderNewProject, renderContainer, renderTodos }
+export { renderProjects, renderContainer, renderTodos }
