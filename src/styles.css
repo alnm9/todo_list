@@ -13,50 +13,55 @@ body {
 }
 
 #bodyContainer {
-    width: 60%;
-    height: 70%;
+    width: max(55%, 1450px);
+    height: max(75%, 800px);
     display: grid;
-    grid-template-columns: minmax(250px, 1fr) minmax(450px, 4fr);
+    grid-template-columns: 1fr 4fr;
     outline: 5px solid rgba(102, 0, 128, 0.644);
     overflow: hidden;
+    background-color: rgba(0, 0, 0, 0.5);
 
 }
 
 #sidebar {
-    background-color: aquamarine;
+    background-color: rgb(204, 209, 255);
     display: flex;
     flex-direction: column;
     gap: 4.5rem;
-    padding: 2em;
+    padding: 2rem 1.5rem;
+    margin: 10px;
+    border-radius: 15px;
 }
 
 #up-list {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    font-size: 1.3rem;
+    font-size: clamp(1.2rem, 1.7vh, 1.6rem);
     font-weight: bold;
 }
 
 
 
 #down-list h2 {
-    font-size: 1.5rem;
+    font-size: clamp(1.4rem, 2vh, 2rem);
     /* text-decoration: 2px rgba(0, 0, 0, 0.719) underline;
     text-underline-offset: 10px; */
 }
 
 #down-list div p {
-    font-size: 1.2rem;
+    font-size: clamp(1.1rem, 1.6vh, 1.5rem);
     font-weight: bold;
-    margin-bottom: 5px;
+    font-style: italic;
 }
 
 
 #addProjectDiv {
     display: flex;
-    justify-content: space-between;
-    margin-bottom: 1.8rem;
+    justify-content: space-evenly;
+    gap: 50%;
+    margin: 0 0.5rem 1.8rem;
+    /* margin-bottom: 1.8rem; */
     border-bottom: 2px rgba(0, 0, 0, 0.719) solid;
 }
 
@@ -68,7 +73,7 @@ body {
 
 #projectList,
 #up-list {
-    padding-left: 1.2rem;
+    padding-left: 0.8rem;
 }
 
 .projectDiv {
@@ -76,6 +81,8 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 8px;
+    margin-bottom: 7px;
+
 }
 
 
@@ -99,46 +106,49 @@ body {
     position: relative;
     background-color: rgb(145, 165, 231);
     padding: 2rem 4rem;
-    height: 100%;
+    margin: 10px;
+    border-radius: 15px;
+    overflow: hidden;
 }
 
 .content h1 {
-    font-size: 1.8rem;
+    font-size: clamp(1.5rem, 2.7vh, 2rem);
     text-align: center;
-    margin-bottom: 4rem;
+    margin-bottom: 3rem;
 }
 
 .content h2 {
-    font-size: 1.3rem;
-    /* margin-left: 1.2rem; */
+    font-size: clamp(1.25rem, 2vh, 1.5rem);
     font-weight: lighter;
-    width: 70%;
+    width: 85%;
     margin: auto;
+}
+
+.content h2::before {
+    content: "→";
+    font-weight: bold;
 }
 
 /* todos */
 
 .todosDiv {
-    width: 80%;
+    width: 85%;
     height: 65%;
-    margin: 3rem auto;
+    margin: 7% auto;
     overflow: auto;
 }
 
-.todosDiv>div {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 25px;
-}
-
-.todosDiv div:last-child {
-    margin-bottom: none;
-}
 
 .todoContainer {
     display: flex;
     align-items: center;
+    justify-content: space-evenly;
+    margin-bottom: 25px;
+    padding-right: 20px;
+}
 
+.todosDiv div:last-child {
+    margin-bottom: none;
 }
 
 .todoInfoDiv {
@@ -164,7 +174,8 @@ body {
 
 
 .todoInfo1 {
-    font-size: 1.2rem;
+    font-size: clamp(1.1rem, 1.7vh, 1.3rem);
+    /* 1.2 */
 }
 
 .todoInfo2 {
@@ -172,7 +183,8 @@ body {
     flex-direction: row-reverse;
     gap: 5rem;
     justify-content: end;
-    font-size: 1rem;
+    font-size: clamp(0.8rem, 1.5vh, 1rem);
+    /* 1 */
     margin-top: 0.5rem;
     border-top: 0.15rem rgba(0, 0, 0, 0.315) solid;
 
@@ -240,28 +252,25 @@ dialog:open::backdrop {
 
 
 form {
-    /* width: 300px;*/
-    min-height: 300px;
     display: flex;
     flex-direction: column;
     align-items: start;
     justify-content: space-evenly;
     gap: 40px;
-    padding: 35px 35px;
+    padding: 2rem;
     background-color: rgba(171, 181, 233, 0.89);
 }
 
 form div {
     width: 100%;
     display: flex;
-    gap: 20px;
+    gap: 40px;
     justify-content: space-between;
     align-items: center;
 }
 
 form h2 {
     align-self: center;
-    /* margin-bottom: 25px; */
 }
 
 form div:last-child {
@@ -269,15 +278,14 @@ form div:last-child {
 }
 
 form div label {
-    font-size: 19px;
+    font-size: clamp(1.1rem, 1.5vh, 1.3rem);
     font-weight: bold;
     font-style: italic;
 }
 
 form div input {
-    /* height: 25px; */
-    max-width: 170px;
-    font-size: 16px;
+    width: 175px;
+    font-size: clamp(1rem, 1.3vh, 1.3rem);
     padding: 3px 5px;
     border: 1px solid rgb(74, 58, 114);
 }
@@ -291,7 +299,7 @@ form div button {
     border: none;
     border-radius: 10px;
     background-color: rgb(255 219 175 / 80%);
-    font-size: 15px;
+    font-size: clamp(0.8rem, 1.2vh, 1rem);
 }
 
 form button:hover {
@@ -359,17 +367,18 @@ form option:focus {
 }
 
 #addProjectBtn {
-    width: 35px;
-    height: 35px;
-    background-image: url("./assets/icons/add1.svg");
+    background: url("./assets/icons/add1.svg") no-repeat;
+    width: 2.6vh;
+    height: 2.6vh;
     opacity: 0.7;
 }
 
 
+
 .projectDiv>button {
     background-image: url('./assets/icons/delete2.svg');
-    width: 26px;
-    height: 26px;
+    width: 2.3vh;
+    height: 2.3vh;
     opacity: 0;
 }
 
@@ -380,16 +389,16 @@ form option:focus {
 
 
 .addTodoBtn {
-    width: 55px;
-    height: 55px;
+    width: 5vh;
+    height: 5vh;
     opacity: 0.7;
     background-image: url('./assets/icons/add2.svg');
 }
 
 .changeBtn,
 .deleteBtn {
-    width: 30px;
-    height: 30px;
+    width: min(2.5vh, 30px);
+    height: min(2.5vh, 30px);
     opacity: 0;
 }
 
@@ -414,4 +423,45 @@ form option:focus {
     transition: opacity 0.5s;
     opacity: 1;
     cursor: pointer;
+}
+
+.statusBox {
+    appearance: none;
+    background-color: rgb(235, 235, 235);
+    font: inherit;
+    color: rgb(147, 85, 206);
+    width: min(18px, 1.7vh);
+    height: min(18px, 1.7vh);
+    border: 0.15rem solid rgba(100, 48, 148, 0.767);
+    border-radius: 0.15rem;
+    transform: translateY(-0.075rem);
+    display: grid;
+    place-content: center;
+}
+
+.statusBox::before {
+    content: "";
+    width: max(0.9vh, 10px);
+    height: max(0.9vh, 10px);
+    transform: scale(0);
+    transition: 120ms transform ease-in-out;
+    box-shadow: inset 1rem 1rem rgb(255, 255, 255);
+
+
+    transform-origin: bottom left;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.statusBox:checked::before {
+    transform: scale(1);
+}
+
+.statusBox:checked {
+    background-color: rgb(148, 76, 172);
+    cursor: pointer;
+}
+
+.statusBox:not(:checked):hover {
+    cursor: pointer;
+    background-color: rgba(226, 196, 236, 0.616)
 }
