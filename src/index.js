@@ -21,9 +21,9 @@ const todoForm = document.querySelector("#todoForm");
 const todoH2 = document.querySelector("#todoForm h2");
 const closeBtns = document.querySelectorAll(".closeBtn");
 
-const todayText = document.querySelector("#todayText");
-const upcomingText = document.querySelector("#upcomingText");
-const overdueText = document.querySelector("#overdueText");
+const todayBtn = document.querySelector("#todayBtn");
+const upcomingBtn = document.querySelector("#upcomingBtn");
+const overdueBtn = document.querySelector("#overdueBtn");
 
 
 
@@ -31,15 +31,15 @@ renderTodayContainer();
 renderProjects();
 
 
-todayText.addEventListener("click", () => {
+todayBtn.addEventListener("click", () => {
     renderTodayContainer();
 });
 
-upcomingText.addEventListener("click", () => {
+upcomingBtn.addEventListener("click", () => {
     renderUpcomingContainer();
 });
 
-overdueText.addEventListener("click", () => {
+overdueBtn.addEventListener("click", () => {
     renderOverdueContainer();
 })
 
@@ -61,13 +61,13 @@ projectForm.addEventListener("submit", (e) => {
 
 
 projectList.addEventListener("click", (e) => {
-    if (e.target.closest("p")) {
+    if (e.target.closest(".projectTextBtn")) {
         const itemID = e.target.closest("div").dataset.id;
         renderContainer(itemID);
         renderTodos(itemID);
     }
 
-    if (e.target.closest("button")) {
+    if (e.target.closest(".deleteProjectBtn")) {
         const itemId = e.target.closest("div").dataset.id;
         deleteProject(itemId);
         renderProjects();
