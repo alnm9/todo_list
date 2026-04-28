@@ -1,3 +1,19 @@
+:root {
+    --scrollBar-color1: rgb(120, 162, 253);
+    --scrollBar-color2: rgba(0, 0, 0, 0.185);
+    --upList-fontSize: clamp(1.2rem, 1.7vh, 1.6rem);
+    --downList-fontSize: clamp(1.1rem, 1.6vh, 1.5rem);
+    --sidebar-backgroundColor: rgba(230, 230, 230, 0.884);
+    --content-backgroundColor: rgba(210, 199, 219, 0.897);
+    --high-color: rgb(252, 47, 47);
+    --medium-color: rgb(255, 220, 21);
+    --low-color: rgb(49, 121, 255);
+    --button-backgroundColor: rgba(125, 70, 255, 0.315);
+    --todo-boxShadow: inset 0 0 12px;
+    --form-color: rgb(186, 169, 219);
+    --formButton-color: rgb(235, 209, 153);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -9,7 +25,7 @@ body {
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background-color: rgb(210, 188, 219);
+    background-color: rgb(58, 54, 59);
 }
 
 #bodyContainer {
@@ -17,14 +33,14 @@ body {
     height: max(75%, 800px);
     display: grid;
     grid-template-columns: 1fr 4fr;
-    outline: 5px solid rgba(102, 0, 128, 0.644);
+    outline: 6px solid rgb(80, 0, 100);
     overflow: hidden;
-    background-color: rgba(0, 0, 0, 0.5);
-
+    background-image: url("./assets/images/background.jpg");
+    padding: 0.5rem;
 }
 
 #sidebar {
-    background-color: rgb(204, 209, 255);
+    background-color: var(--sidebar-backgroundColor);
     display: flex;
     flex-direction: column;
     gap: 4.5rem;
@@ -36,44 +52,35 @@ body {
 #up-list {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    font-size: clamp(1.2rem, 1.7vh, 1.6rem);
-    font-weight: bold;
+    gap: 1.4vh;
+    align-items: start;
 }
 
 
 
 #down-list h2 {
     font-size: clamp(1.4rem, 2vh, 2rem);
-    /* text-decoration: 2px rgba(0, 0, 0, 0.719) underline;
-    text-underline-offset: 10px; */
 }
 
-#down-list div p {
-    font-size: clamp(1.1rem, 1.6vh, 1.5rem);
-    font-weight: bold;
-    font-style: italic;
-}
 
 
 #addProjectDiv {
     display: flex;
     justify-content: space-evenly;
     gap: 50%;
-    margin: 0 0.5rem 1.8rem;
-    /* margin-bottom: 1.8rem; */
+    margin: 0 0.5rem 1.6rem;
     border-bottom: 2px rgba(0, 0, 0, 0.719) solid;
 }
 
 #projectList {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 1vh;
 }
 
 #projectList,
 #up-list {
-    padding-left: 0.8rem;
+    padding-left: 0.4rem;
 }
 
 .projectDiv {
@@ -81,17 +88,11 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    margin-bottom: 7px;
 
 }
 
 
-.projectDiv p::before {
-    content: "#";
-    font-size: 20px;
-    font-weight: bold;
-    margin-right: 10px;
-}
+
 
 
 /* Content */
@@ -104,7 +105,7 @@ body {
 
 .content {
     position: relative;
-    background-color: rgb(145, 165, 231);
+    background-color: var(--content-backgroundColor);
     padding: 2rem 4rem;
     margin: 10px;
     border-radius: 15px;
@@ -136,6 +137,8 @@ body {
     height: 65%;
     margin: 7% auto;
     overflow: auto;
+    scrollbar-color: var(--scrollBar-color1) var(--scrollBar-color2);
+    scrollbar-width: thin;
 }
 
 
@@ -155,27 +158,31 @@ body {
     display: flex;
     flex-direction: column;
     width: 75%;
-    border: 0.5rem solid;
-    border-radius: 2rem;
     padding: 1.2rem;
+    box-shadow: var(--todo-boxShadow) rgb(12, 12, 12);
+    background-color: rgba(0, 0, 0, 0.13);
 }
 
 .high {
-    border-color: rgba(252, 77, 77, 0.562);
+    box-shadow: var(--todo-boxShadow) var(--high-color);
+    background-color: transparent;
+
 }
 
 .medium {
-    border-color: rgba(243, 217, 73, 0.562);
+    box-shadow: var(--todo-boxShadow) var(--medium-color);
+    background-color: transparent;
+
 }
 
 .low {
-    border-color: rgba(84, 144, 255, 0.562);
-}
+    box-shadow: var(--todo-boxShadow) var(--low-color);
+    background-color: transparent;
 
+}
 
 .todoInfo1 {
     font-size: clamp(1.1rem, 1.7vh, 1.3rem);
-    /* 1.2 */
 }
 
 .todoInfo2 {
@@ -184,35 +191,42 @@ body {
     gap: 5rem;
     justify-content: end;
     font-size: clamp(0.8rem, 1.5vh, 1rem);
-    /* 1 */
     margin-top: 0.5rem;
-    border-top: 0.15rem rgba(0, 0, 0, 0.315) solid;
+    border-top: 0.15rem rgba(0, 0, 0, 0.411) solid;
 
 }
 
-/* today container */
+/* up containers */
 
-.todayTodos {
+.todayTodos,
+.upcomingTodos,
+.overdueTodos {
     width: 80%;
-    height: 65%;
-    margin: 5rem auto;
+    height: 70%;
+    margin: 0 auto;
+    margin-top: 8vh;
     overflow: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
+    scrollbar-color: var(--scrollBar-color1) var(--scrollBar-color2);
+    scrollbar-width: thin;
+    font-size: clamp(1.25rem, 2vh, 1.5rem);
 }
 
-.todayTodos>div {
+.todayTodos>div,
+.upcomingTodos>div,
+.overdueTodos>div {
     margin-bottom: 2rem;
 }
+
 
 /* forms */
 
 dialog {
     margin: auto;
-    border: 2px rgb(173, 148, 180) solid;
+    border: 3px rgba(177, 130, 42, 0.582) solid;
     border-radius: 2rem;
-
     opacity: 0;
     background-color: transparent;
     transition:
@@ -258,7 +272,7 @@ form {
     justify-content: space-evenly;
     gap: 40px;
     padding: 2rem;
-    background-color: rgba(171, 181, 233, 0.89);
+    background-color: var(--form-color);
 }
 
 form div {
@@ -298,12 +312,13 @@ form div button {
     padding: 5px 12px;
     border: none;
     border-radius: 10px;
-    background-color: rgb(255 219 175 / 80%);
-    font-size: clamp(0.8rem, 1.2vh, 1rem);
+    background-color: var(--formButton-color);
+    opacity: 0.8;
+    font-size: clamp(0.9rem, 1.4vh, 1rem);
 }
 
 form button:hover {
-    background-color: rgb(255, 219, 175);
+    opacity: 1;
     cursor: pointer;
 }
 
@@ -358,7 +373,7 @@ form option:focus {
 /* buttons styling */
 
 #addProjectBtn,
-.projectDiv>button,
+.deleteProjectBtn,
 .addTodoBtn,
 .changeBtn,
 .deleteBtn {
@@ -375,14 +390,14 @@ form option:focus {
 
 
 
-.projectDiv>button {
+.deleteProjectBtn {
     background-image: url('./assets/icons/delete2.svg');
     width: 2.3vh;
     height: 2.3vh;
     opacity: 0;
 }
 
-.projectDiv:hover button {
+.projectDiv:hover .deleteProjectBtn {
     transition: opacity 0.5s;
     opacity: 0.70;
 }
@@ -416,8 +431,13 @@ form option:focus {
     opacity: 0.6;
 }
 
+.completed:hover .changeBtn {
+    transition: none;
+    opacity: 0;
+}
+
 #addProjectBtn:hover,
-.projectDiv button:hover,
+.projectDiv .deleteProjectBtn:hover,
 .addTodoBtn:hover,
 .todoContainer button:hover {
     transition: opacity 0.5s;
@@ -464,4 +484,43 @@ form option:focus {
 .statusBox:not(:checked):hover {
     cursor: pointer;
     background-color: rgba(226, 196, 236, 0.616)
+}
+
+.completed .statusBox:hover,
+.completed .changeBtn:hover {
+    cursor: default;
+}
+
+#up-list button,
+.projectTextBtn {
+    background-color: transparent;
+    border: none;
+    padding: 5px 10px;
+
+}
+
+#todayBtn,
+#upcomingBtn,
+#overdueBtn {
+    font-size: var(--upList-fontSize);
+}
+
+.projectTextBtn {
+    font-size: var(--downList-fontSize);
+    font-style: italic;
+}
+
+#up-list button:hover,
+.projectTextBtn:hover {
+    background-color: var(--button-backgroundColor);
+    cursor: pointer;
+    border-radius: 20px;
+    padding: 5px 10px;
+    transition: background-color 0.3s;
+}
+
+.projectTextBtn::before {
+    content: "#";
+    font-size: var(--downList-fontSize);
+    margin-right: 5px;
 }
