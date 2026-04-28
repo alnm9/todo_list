@@ -11,14 +11,15 @@ function renderProjects() {
 
     for (const item of projectItemsArray) {
         const div = document.createElement("div");
-        const para = document.createElement("p");
+        const textBtn = document.createElement("button");
         const btn = document.createElement("button");
-        btn.textContent = "Delete"
-        para.textContent = item.title;
+        textBtn.textContent = item.title;
+        textBtn.classList = "projectTextBtn";
+        btn.classList = "deleteProjectBtn";
         div.dataset.id = item.id;
         div.classList = "projectDiv";
 
-        div.append(para, btn);
+        div.append(textBtn, btn);
         projectList.append(div);
     }
 }
@@ -36,12 +37,10 @@ function renderContainer(id) {
             const todosDiv = document.createElement("div");
             const addBtn = document.createElement("button");
 
-            addBtn.textContent = "Add a todo";
             addBtn.classList = "addTodoBtn";
             todosDiv.classList = "todosDiv";
             prTitle.textContent = item.title;
             prDescription.textContent = item.description;
-
 
             content.append(prTitle, prDescription, addBtn, todosDiv);
         }
@@ -67,26 +66,15 @@ function renderTodos(id) {
                 checkBox.type = "checkbox";
                 checkBox.classList = "statusBox";
 
-                if (todo.completed == "yes") {
-                    checkBox.checked = true;
-                    todoContainer.classList = "todoContainer" + " " + "completed";
-
-                } else {
-                    checkBox.checked = false;
-                    todoContainer.classList = "todoContainer";
-                }
-
 
                 const changeBtn = document.createElement("button");
-                changeBtn.textContent = "Change Info";
                 changeBtn.classList = "changeBtn";
 
                 const deleteBtn = document.createElement("button");
-                deleteBtn.textContent = "Delete Todo";
                 deleteBtn.classList = "deleteBtn";
 
                 const todoInfoDiv = document.createElement("div");
-                todoInfoDiv.classList = "todoInfoDiv" + " " + todo.priority;
+                todoInfoDiv.classList = "todoInfoDiv";
 
                 const info1 = document.createElement("p");
                 info1.classList = "todoInfo1";
@@ -100,13 +88,21 @@ function renderTodos(id) {
                 dueDate.textContent = todo.dueDate;
                 dueDate.classList = "dateInfo"
 
-                const prioText = document.createElement("p");
-                prioText.textContent = todo.priority;
-                prioText.classList = prioText.textContent;
 
+                if (todo.completed == "yes") {
+                    checkBox.checked = true;
+                    todoContainer.classList = "todoContainer" + " " + "completed";
+                    todoInfoDiv.classList = "todoInfoDiv";
+                    changeBtn.disabled = true;
+                    checkBox.disabled = true;
 
+                } else {
+                    checkBox.checked = false;
+                    todoContainer.classList = "todoContainer";
+                    todoInfoDiv.classList = "todoInfoDiv" + " " + todo.priority;
+                }
 
-                info2.append(dueDate, prioText);
+                info2.append(dueDate);
                 todoInfoDiv.append(info1, info2);
                 todoContainer.append(checkBox, todoInfoDiv, changeBtn, deleteBtn);
                 todosDiv.append(todoContainer);
