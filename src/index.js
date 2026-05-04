@@ -26,7 +26,6 @@ const upcomingBtn = document.querySelector("#upcomingBtn");
 const overdueBtn = document.querySelector("#overdueBtn");
 
 
-
 renderTodayContainer();
 renderProjects();
 
