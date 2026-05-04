@@ -95,6 +95,8 @@ function renderTodos(id) {
                     todoInfoDiv.classList = "todoInfoDiv";
                     changeBtn.disabled = true;
                     checkBox.disabled = true;
+                    dueDate.textContent = "Completed!";
+
 
                 } else {
                     checkBox.checked = false;
