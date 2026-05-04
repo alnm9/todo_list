@@ -1,4 +1,5 @@
 import { getTodoInfo } from "./objectArrays.js"
+import { format } from "date-fns";
 
 function clearProjectForm() {
     const title = document.querySelector("#projectTitle");
@@ -15,6 +16,7 @@ function clearTodoForm() {
 
     description.value = "";
     priority.value = "low";
+    dueDate.value = "yyyy-MM-dd";
 }
 
 function renderEditForm(id) {
@@ -24,7 +26,7 @@ function renderEditForm(id) {
     const priority = document.querySelector("#priority");
 
     description.value = todoInfo.description;
-    dueDate.value = todoInfo.dueDate;
+    dueDate.value = format(todoInfo.dueDate, "yyyy-MM-dd");
     priority.value = todoInfo.priority;
 
 }
