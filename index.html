@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+<script defer src="main.js"></script></head>
+
+<body>
+    <div id="bodyContainer">
+        <div id="sidebar">
+            <div id="up-list">
+                <button id="todayBtn">Today</button>
+                <button id="upcomingBtn">Upcoming</button>
+                <button id="overdueBtn">Overdue</button>
+
+            </div>
+            <div id="down-list">
+                <div id="addProjectDiv">
+                    <h2>Projects</h2><button id="addProjectBtn"></button>
+                </div>
+                <div id="projectList"></div>
+            </div>
+        </div>
+
+        <div class="content"></div>
+
+        <dialog id="projectDialog">
+            <form id="projectForm">
+                <h2>Add a new Project!</h2>
+                <div>
+                    <label for="projectTitle">Title</label>
+                    <input type="text" name="projectTitle" id="projectTitle" required>
+                </div>
+
+                <div>
+                    <label for="projectDescription">Description</label>
+                    <input type="text" name="projectDescription" id="projectDescription" required>
+                </div>
+
+
+
+                <div>
+                    <button type="submit">Add Item</button>
+                    <button type="button" class="closeBtn">Close</button>
+                </div>
+            </form>
+        </dialog>
+
+
+        <dialog id="todoDialog">
+            <form id="todoForm">
+                <h2></h2>
+                <div>
+                    <label for="todoDescription">Description</label>
+                    <input type="text" id="todoDescription" name="todoDescription" required>
+                </div>
+
+                <div>
+                    <label for="priority">Priority</label>
+                    <select name="priority" id="priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div id="todoCalendar">
+                    <label for="dueDate">Due Date</label>
+                    <input type="date" name="dueDate" id="dueDate" required>
+                </div>
+
+
+                <div>
+                    <button type="submit">Add Todo</button>
+                    <button type="button" class="closeBtn">Close</button>
+                </div>
+            </form>
+        </dialog>
+    </div>
+</body>
+
+</html>
