@@ -1,16 +1,16 @@
 :root {
-    --scrollBar-color1: rgb(120, 162, 253);
+    --scrollBar-color1: rgb(128, 95, 182);
     --scrollBar-color2: rgba(0, 0, 0, 0.185);
     --upList-fontSize: clamp(1.2rem, 1.7vh, 1.6rem);
     --downList-fontSize: clamp(1.1rem, 1.6vh, 1.5rem);
-    --sidebar-backgroundColor: rgba(230, 230, 230, 0.884);
-    --content-backgroundColor: rgba(210, 199, 219, 0.897);
+    --sidebar-backgroundColor: rgba(230, 230, 230, 0.9);
+    --content-backgroundColor: rgba(210, 201, 219, 0.92);
     --high-color: rgb(252, 47, 47);
     --medium-color: rgb(255, 220, 21);
     --low-color: rgb(49, 121, 255);
-    --button-backgroundColor: rgba(125, 70, 255, 0.315);
+    --button-backgroundColor: rgba(120, 40, 139, 0.356);
     --todo-boxShadow: inset 0 0 12px;
-    --form-color: rgb(186, 169, 219);
+    --form-color: rgb(166, 151, 197);
     --formButton-color: rgb(235, 209, 153);
 }
 
@@ -32,7 +32,7 @@ body {
     width: max(55%, 1450px);
     height: max(75%, 800px);
     display: grid;
-    grid-template-columns: 1fr 4fr;
+    grid-template-columns: minmax(250px, 1fr) minmax(720px, 4fr);
     outline: 6px solid rgb(80, 0, 100);
     overflow: hidden;
     background-image: url("./assets/images/background.jpg");
@@ -66,8 +66,8 @@ body {
 
 #addProjectDiv {
     display: flex;
-    justify-content: space-evenly;
-    gap: 50%;
+    justify-content: space-between;
+    gap: 10px;
     margin: 0 0.5rem 1.6rem;
     border-bottom: 2px rgba(0, 0, 0, 0.719) solid;
 }
@@ -87,8 +87,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
-
+    gap: 5px;
 }
 
 
@@ -128,6 +127,7 @@ body {
 .content h2::before {
     content: "→";
     font-weight: bold;
+    margin-right: 7px;
 }
 
 /* todos */
@@ -159,8 +159,8 @@ body {
     flex-direction: column;
     width: 75%;
     padding: 1.2rem;
-    box-shadow: var(--todo-boxShadow) rgb(12, 12, 12);
-    background-color: rgba(0, 0, 0, 0.13);
+    box-shadow: var(--todo-boxShadow) rgb(93, 170, 57);
+    background-color: rgba(73, 133, 45, 0.13);
 }
 
 .high {
@@ -226,7 +226,7 @@ body {
 dialog {
     margin: auto;
     border: 3px rgba(177, 130, 42, 0.582) solid;
-    border-radius: 2rem;
+    border-radius: 3rem;
     opacity: 0;
     background-color: transparent;
     transition:
@@ -266,11 +266,12 @@ dialog:open::backdrop {
 
 
 form {
+    min-height: 300px;
     display: flex;
     flex-direction: column;
     align-items: start;
-    justify-content: space-evenly;
-    gap: 40px;
+    justify-content: space-between;
+    gap: 35px;
     padding: 2rem;
     background-color: var(--form-color);
 }
@@ -278,16 +279,19 @@ form {
 form div {
     width: 100%;
     display: flex;
-    gap: 40px;
+    gap: 30px;
     justify-content: space-between;
     align-items: center;
 }
 
 form h2 {
     align-self: center;
+    margin-bottom: 0.7rem;
+
 }
 
 form div:last-child {
+    margin-top: 0.7rem;
     justify-content: space-evenly;
 }
 
@@ -300,7 +304,7 @@ form div label {
 form div input {
     width: 175px;
     font-size: clamp(1rem, 1.3vh, 1.3rem);
-    padding: 3px 5px;
+    padding: 2px 5px;
     border: 1px solid rgb(74, 58, 114);
 }
 
@@ -309,12 +313,12 @@ form div input:focus {
 }
 
 form div button {
-    padding: 5px 12px;
+    padding: 0.4rem 0.8rem;
     border: none;
-    border-radius: 10px;
+    border-radius: 1rem;
     background-color: var(--formButton-color);
     opacity: 0.8;
-    font-size: clamp(0.9rem, 1.4vh, 1rem);
+    font-size: clamp(0.9rem, 1.2vh, 1rem);
 }
 
 form button:hover {
@@ -335,6 +339,7 @@ form select {
     display: flex;
     align-items: center;
     background-color: white;
+    border: 1px solid #ddd;
 }
 
 form select:hover {
@@ -351,7 +356,10 @@ form select:hover {
 
 ::picker(select):popover-open {
     opacity: 1;
+
 }
+
+
 
 form option {
     padding: 4px 8px;
@@ -359,6 +367,8 @@ form option {
     gap: 13px;
     border: 1px solid rgba(0, 0, 0, 0.404);
     border-bottom: none;
+    background: aliceblue;
+
 }
 
 form option:last-child {
@@ -367,8 +377,12 @@ form option:last-child {
 
 form option:hover,
 form option:focus {
-    background-color: peachpuff;
+    background-color: rgb(247, 230, 215);
+    cursor: pointer;
+
 }
+
+
 
 /* buttons styling */
 
@@ -383,17 +397,17 @@ form option:focus {
 
 #addProjectBtn {
     background: url("./assets/icons/add1.svg") no-repeat;
-    width: 2.6vh;
-    height: 2.6vh;
+    width: max(2.6vh, 25px);
+    height: max(2.6vh, 25px);
     opacity: 0.7;
 }
 
 
 
 .deleteProjectBtn {
-    background-image: url('./assets/icons/delete2.svg');
-    width: 2.3vh;
-    height: 2.3vh;
+    background: url('./assets/icons/delete2.svg') no-repeat;
+    width: max(2.3vh, 23px);
+    height: max(2.3vh, 23px);
     opacity: 0;
 }
 
@@ -404,10 +418,10 @@ form option:focus {
 
 
 .addTodoBtn {
-    width: 5vh;
-    height: 5vh;
+    width: max(4.9vh, 26px);
+    height: max(4.9vh, 26px);
     opacity: 0.7;
-    background-image: url('./assets/icons/add2.svg');
+    background: url('./assets/icons/add2.svg') no-repeat;
 }
 
 .changeBtn,
@@ -418,12 +432,12 @@ form option:focus {
 }
 
 .changeBtn {
-    background-image: url("./assets/icons/edit.svg");
+    background: url("./assets/icons/edit.svg") no-repeat;
 
 }
 
 .deleteBtn {
-    background-image: url("./assets/icons/delete.svg");
+    background: url("./assets/icons/delete.svg") no-repeat;
 }
 
 .todoContainer:hover button {
@@ -508,6 +522,7 @@ form option:focus {
 .projectTextBtn {
     font-size: var(--downList-fontSize);
     font-style: italic;
+    text-align: start;
 }
 
 #up-list button:hover,
